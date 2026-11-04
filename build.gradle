@@ -6,7 +6,7 @@ plugins {
 }
 
 
-version '8.0.3'+System.getProperty('release','-SNAPSHOT')
+version '8.0.4'+System.getProperty('release','-SNAPSHOT')
 group 'ch.interlis'
 
 
@@ -97,7 +97,7 @@ dependencies {
 	implementation "ch.interlis:ili2c-core:5.6.9"
     implementation "ch.interlis:iox-ili:1.24.5"
     jtsJar "com.vividsolutions:jts-core:1.14.0"
-   ili2cTool("ch.interlis:ili2c-tool:5.6.8"){
+   ili2cTool("ch.interlis:ili2c-tool:5.6.9"){
 		artifact {
 			  //useful when some artifact properties unconventional
 			  name = 'ili2c-tool' //artifact name different than module name
