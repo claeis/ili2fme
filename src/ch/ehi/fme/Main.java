@@ -19,9 +19,14 @@ package ch.ehi.fme;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.text.ParseException;
 import java.util.HashMap;
 import java.util.Map;
+
+import javax.xml.stream.XMLOutputFactory;
+import javax.xml.stream.XMLStreamException;
+import javax.xml.stream.XMLStreamWriter;
 
 import COM.safe.fme.pluginbuilder.IFMEMappingFile;
 import COM.safe.fme.pluginbuilder.IFMEReader;
@@ -175,6 +180,16 @@ public class Main implements IFMEReaderCreator, IFMEWriterCreator {
         logFile.logMessageString("iox-ili-"+ch.interlis.iox_j.IoxUtility.getVersion(),IFMELogFile.FME_INFORM);
         logFile.logMessageString("java.version "+System.getProperty("java.version"),IFMELogFile.FME_INFORM);
         logFile.logMessageString("maxMemory "+java.lang.Runtime.getRuntime().maxMemory()/1024L+" KB",IFMELogFile.FME_INFORM);
+        XMLOutputFactory factory = XMLOutputFactory.newInstance();
+        logFile.logMessageString("XMLOutputFactory "+factory.getClass().getName(),IFMELogFile.FME_INFORM);
+        try {
+            XMLStreamWriter writer = factory.createXMLStreamWriter(System.out);
+            logFile.logMessageString("XMLStreamWriter "+writer.getClass().getName(),IFMELogFile.FME_INFORM);
+            writer.close();
+        } catch (XMLStreamException e) {
+        }
+        logFile.logMessageString("line.separator <"+net.iharder.Base64.encodeBytes(System.getProperty("line.separator").getBytes(StandardCharsets.UTF_8))+">",IFMELogFile.FME_INFORM);
+        
 		//ch.interlis.ili2fme.DebugUtil.patchPoint(logFile);
 		Ili2Writer ret=null;
 		try{
